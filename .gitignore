@@ -1,0 +1,16 @@
+# 默认忽略根目录下全部内容，只放行白名单。
+# 会话记录、经验库（learnings/）、用量数据（metrics/）、备份、凭据和缓存都留在本地。
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/settings.json
+!/statusline.py
+!/hooks/
+!/skills/
+!/tools/
+!/sounds/
+/sounds/*
+!/sounds/claude-notify.wav
+__pycache__/
+*.pyc

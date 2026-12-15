@@ -1,0 +1,87 @@
+{
+  "env": {},
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-Command",
+              "(New-Object Media.SoundPlayer 'C:\\Users\\ASUS\\.claude\\sounds\\claude-notify.wav').PlaySync()"
+            ],
+            "timeout": 10,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:/Users/ASUS/.claude/hooks/ledger.py", "notice"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:/Users/ASUS/.claude/hooks/ledger.py", "inject"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["-I", "C:/Users/ASUS/.claude/hooks/correction_signal.py"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-Command",
+              "(New-Object Media.SoundPlayer 'C:\\Users\\ASUS\\.claude\\sounds\\claude-notify.wav').PlaySync()"
+            ],
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python -I C:/Users/ASUS/.claude/statusline.py"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false,
+  "advisorModel": "opus",
+  "switchModelsOnFlag": true,
+  "agentPushNotifEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 300000
+    }
+  }
+}
